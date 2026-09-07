@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sushi Paws interaction QA</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="app"></div>
+    <div
+      style="
+        position: fixed;
+        bottom: 110px;
+        left: 24px;
+        z-index: 100;
+        background: #fff0f7;
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        gap: 12px;
+      "
+      id="qa"
+    >
+      <button data-dish="Tuna">Grab tuna</button
+      ><button data-dish="Wasabi">Eat wasabi</button
+      ><button data-dish="Catnip">Eat catnip</button>
+    </div>
+    <script type="module">
+      import "../src/main.js";
+      import { SUSHI, CONFIG } from "../src/config.js";
+      const game = window.sushiPaws;
+      game.start();
+      game.go("PLAYING");
+      game.powerClock = 999;
+      document.querySelectorAll("[data-dish]").forEach(
+        (button) =>
+          (button.onclick = () => {
+            const cat = game.player;
+            if (cat.eating > 0 || cat.wasabi > 0) return;
+            const plate = game.conveyor.plates[0];
+            if (plate.type) game.conveyor.consume(plate);
+            game.conveyor.spawn(
+              plate,
+              SUSHI.find((s) => s.name === button.dataset.dish),
+            );
+            const p = plate.group.position;
+            const angle = Math.atan2(p.x, p.z);
+            cat.root.position.set(
+              Math.sin(angle) * 3.8,
+              0,
+              Math.cos(angle) * 3.8,
+            );
+            cat.facing = angle;
+            cat.root.rotation.y = angle;
+            cat.velocity.set(0, 0);
+            game.eat(cat);
+          }),
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "sushi-paws-conveyor-clash",
+  "version": "1.0.0",
+  "description": "A cozy, chaotic 3D cat sushi party game. Pick your cat and out-eat three AI diners on a spinning conveyor. Built with Three.js and Vite.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Clyde Junior",
+    "url": "https://x.com/clydejuniordev"
+  },
+  "homepage": "https://github.com/clydejuniorscripts/sushi-paws-conveyor-clash#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clydejuniorscripts/sushi-paws-conveyor-clash.git"
+  },
+  "bugs": {
+    "url": "https://github.com/clydejuniorscripts/sushi-paws-conveyor-clash/issues"
+  },
+  "keywords": [
+    "game",
+    "threejs",
+    "vite",
+    "cats",
+    "sushi",
+    "party-game",
+    "webgl",
+    "browser-game"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "format": "prettier --write .",
+    "package:win": "node packaging/build-windows.cjs",
+    "smoke:win": "node packaging/smoke-test.cjs releases/Sushi-Paws-Windows"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/outfit": "^5.3.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "vite": "^7.1.0"
+  }
+}

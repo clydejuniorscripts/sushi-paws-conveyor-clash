@@ -1,0 +1,29 @@
+SUSHI PAWS: CONVEYOR CLASH
+Portable Windows edition (64-bit Windows 10/11)
+
+1. Right-click the ZIP and choose Extract All.
+2. Open the extracted Sushi-Paws-Windows folder.
+3. Double-click PLAY SUSHI PAWS.bat.
+
+The game opens in your default browser. Keep the small launcher window
+open while playing; close it when you finish.
+
+Everything needed to run the game is included: the game, 3D engine,
+fonts, sounds, and a private Node.js runtime. No npm, installer,
+admin access, or internet connection is needed. A browser with WebGL
+support such as Edge, Chrome, or Firefox is required.
+
+Controls: WASD / arrows to move, Space to eat, Shift to dash.
+Escape / P pauses. R restarts. Gamepad and touch controls are supported.
+Progress is saved in your browser. This is solo versus three AI cats;
+sending the ZIP lets each friend play their own copy, not online multiplayer.
+
+Wasabi makes a cat red and uncontrollable for 5 seconds.
+Catnip grants a 15-second speed boost.
+
+The launcher serves the game on this computer only (127.0.0.1).
+If the browser does not open automatically, copy the address printed
+in the launcher into your browser. Run from an extracted local folder.
+
+Third-party licenses are in the licenses folder. The source project
+is separate; this folder is the ready-to-play distribution.

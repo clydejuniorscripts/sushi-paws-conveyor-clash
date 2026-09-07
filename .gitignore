@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Portable release bundles (built with `npm run package:win`)
+releases/
+
+# Tooling / cache
+.vite/
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
